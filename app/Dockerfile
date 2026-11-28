@@ -21,7 +21,8 @@ LABEL org.opencontainers.image.title="CenfoPay" \
       org.opencontainers.image.licenses="MIT"
 
 # GPG_KEY viene de la imagen base (solo sirve para construir Python); la app no la usa.
-ENV GPG_KEY=""ENV PATH="/opt/venv/bin:${PATH}" \
+ENV GPG_KEY=""
+ENV PATH="/opt/venv/bin:${PATH}" \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
