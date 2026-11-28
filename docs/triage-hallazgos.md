@@ -13,6 +13,8 @@
 | 5 | pendiente | Bandit | B105 | app/cenfopay/config.py:10 | LOW | VP | La `SECRET_KEY` está escrita en el código, así que cualquiera con acceso al repositorio la ve. | Pendiente: se corrige en la semana 4 (falla test_secret_key_se_inyecta_desde_el_entorno) | karlamm08 | 2026-11-27 |
 | 6 | pendiente | Semgrep | cenfopay-path-traversal | app/cenfopay/__init__.py:105 (reportes) | ERROR | VP | El nombre del reporte lo escribe el usuario. Con `../../` podía leer archivos de otras carpetas. | Corregido: lista de nombres permitidos y `safe_join`. Prueba: test_reportes_no_permite_path_traversal | karlamm08 | 2026-11-27 |
 | 7 | pendiente | Semgrep | cenfopay-secreto-en-logs | app/cenfopay/__init__.py:52 (login) | ERROR | VP | La contraseña se escribía en los registros, y los logs se copian a respaldos y consolas. | Corregido: ahora el log solo guarda el usuario | karlamm08 | 2026-11-27 |
+| 8 | pendiente | Bandit / Semgrep | B324 / md5-used-as-password | app/cenfopay/auth.py:29-30 | HIGH (antes) | RA | El MD5 solo se usa para verificar y migrar contraseñas viejas; las nuevas se guardan con scrypt. | `# nosec B324` y `# nosemgrep` con el motivo en el código | karlamm08 | 2026-11-28 |
+| 9 | pendiente | Bandit | B108 | app/cenfopay/config.py:28 (/tmp) | Medium | FP | SQLite solo se usa en pruebas locales; en el contenedor se usa postgres y esa ruta nunca se abre. | `# nosec B108` con el motivo en config.py | karlamm08 | 2026-11-28 |
 
 ## Criterios de decisión usados
 - **FP**: la regla dispara pero el flujo de datos no es explotable en este contexto (explica por qué).
