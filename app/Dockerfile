@@ -2,7 +2,7 @@
 # Dockerfile PROTEGIDO de CenfoPay · corrección de la SEMANA 3 (Python 3.13, librerías al día).
 #
 # Fija la imagen por su digest con:  bash scripts/fijar-digest.sh
-ARG PYTHON_IMAGE=python:3.13-slim-trixie
+ARG PYTHON_IMAGE=python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 # ---------------------------------------------------------------- 1. construcción
 # Instala las dependencias en un entorno virtual aislado. Nada de esta etapa
