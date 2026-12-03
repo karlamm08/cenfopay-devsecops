@@ -16,6 +16,7 @@
 | 5 | 27/11/2026 | Claude | Semana 3 – Entender las correcciones | Que me ayudara a leer el antes y después de `login()`, `resolver()` e `importar()`. | Explicó qué fallaba y qué cambió en cada una. | Corrí `probar.sh seguridad` (9 passed) y vi el antes/después en Source Control. | Sí. Reescribí las explicaciones con mis palabras. |
 | 6 | 27/11/2026 | Claude | Semana 3 – Triage de avisos | Que me ayudara a clasificar avisos de `bandit.json` y `semgrep.json`. | Armó filas de triage con avisos de mis reportes. | Revisé mis JSON y quité los ejemplos que no aparecían en ellos. | Sí. Dejé solo avisos reales de mis reportes. |
 | 7 | 27/11/2026 | Claude | Semana 3 – Compuerta en rojo | Pegué el log del PR y pregunté por qué falló. | Detectó que `semana.sh 3` borró el `ENV GPG_KEY=""` del Dockerfile. | Lo comprobé con `git show main:app/Dockerfile`. | Sí. Restauré la línea. Trivy y `fijar-digest.sh` siguen pendientes con el profe. |
+| 8 | 03/12/2026 | Claude | Semana 4 – Rotación de secretos | Pegué el error `[FALLA] La contraseña anterior todavía funciona` de `rotar-secreto.sh`, aunque la credencial sí había cambiado. | Ayudó a buscar la causa: la prueba entraba a PostgreSQL por `127.0.0.1`, donde acepta cualquier contraseña. Propuso cambiarla a `db`. | Probé con una contraseña falsa: `127.0.0.1` la aceptó y `db` la rechazó. Después de cambiarlo, la rotación salió con `[OK]` y HTTP 200. | Sí. Cambié `-h 127.0.0.1` por `-h db` en la línea 81 de `scripts/_comun.sh`. |
 
 ## Reflexión final (5-10 líneas)
 - ¿En qué te ayudó la IA y en qué se equivocó?

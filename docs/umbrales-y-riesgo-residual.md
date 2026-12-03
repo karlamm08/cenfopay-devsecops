@@ -33,10 +33,17 @@ Se permiten las 3 alertas actuales mientras se trabaja en corregirlas. No se deb
 | workflow_dispatch | | |
 
 ## 4. Riesgos residuales (lo que queda abierto después de corregir)
-## 4. Riesgos residuales (lo que queda abierto después de corregir)
 | # | Riesgo | Origen (hallazgo/huella) | Por qué no se corrige ahora | Control compensatorio | Dueño | Revisión |
 |---|--------|--------------------------|-----------------------------|-----------------------|-------|----------|
 | 1 | Python 3.9 ya no recibe parches (desde oct. 2025) | Imagen base `python:3.9` | Las librerías viejas no funcionan con Python más nuevo | Imagen slim, contenedor sin root y escaneo con Trivy | Karla | Semana 2 |
+
+### INC-001 · Secretos en el historial de git
+
+- **Qué se filtró:** 6 secretos críticos que encontró Gitleaks: una SECRET_KEY de Flask, una contraseña y un token de integración, escritos en `app/cenfopay/config.py`, en el Dockerfile viejo y en `despliegue/credenciales-qa.env`. Este último archivo lo "borró" el equipo anterior, pero sigue en el historial.
+- **Desde cuándo:** 14 de noviembre de 2026. El commit `c7b8b2b` ("Initial commit") trae los de `config.py` y el Dockerfile; el commit `fbfcc03` ("Agregar configuración de despliegue a QA") trae los de `credenciales-qa.env`.
+- **Qué voy a hacer:** cancelar las contraseñas (revocar), crear unas nuevas (rotar), investigar si alguien las usó, sacarlas del código y anotar el caso. Las nuevas vendrán del environment de GitHub y de Vault.
+- **Estado:** en atención. Son datos de prueba del curso, no hay contraseñas reales.
+- **Responsable:** Karla (karlamm08)
 
 ## 5. Excepciones aprobadas
 | Herramienta | ID | Justificación | Responsable | Vence |
