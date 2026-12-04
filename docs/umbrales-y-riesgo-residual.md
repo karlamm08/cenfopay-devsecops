@@ -45,7 +45,7 @@ Se permiten las 3 alertas actuales mientras se trabaja en corregirlas. No se deb
 - **Estado:** en atención. Son datos de prueba del curso, no hay contraseñas reales.
 - **Responsable:** Karla (karlamm08)
 
-## 5. Excepciones aprobadas
+## 5. Excepciones
 | Herramienta | ID | Justificación | Responsable | Vence |
-|-------------|----|---------------|-------------|-------|
-| | | | | |
+|---|---|---|---|---|
+| trivy-config | DS-0031 | Falso positivo: `ENV GPG_KEY` está vacía y la regla solo mira el nombre. Se vacía a propósito porque la app no la usa. | Karla | 2026-12-15 |
