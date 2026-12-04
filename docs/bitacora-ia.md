@@ -17,7 +17,17 @@
 | 6 | 27/11/2026 | Claude | Semana 3 – Triage de avisos | Que me ayudara a clasificar avisos de `bandit.json` y `semgrep.json`. | Armó filas de triage con avisos de mis reportes. | Revisé mis JSON y quité los ejemplos que no aparecían en ellos. | Sí. Dejé solo avisos reales de mis reportes. |
 | 7 | 27/11/2026 | Claude | Semana 3 – Compuerta en rojo | Pegué el log del PR y pregunté por qué falló. | Detectó que `semana.sh 3` borró el `ENV GPG_KEY=""` del Dockerfile. | Lo comprobé con `git show main:app/Dockerfile`. | Sí. Restauré la línea. Trivy y `fijar-digest.sh` siguen pendientes con el profe. |
 | 8 | 03/12/2026 | Claude | Semana 4 – Rotación de secretos | Pegué el error `[FALLA] La contraseña anterior todavía funciona` de `rotar-secreto.sh`, aunque la credencial sí había cambiado. | Ayudó a buscar la causa: la prueba entraba a PostgreSQL por `127.0.0.1`, donde acepta cualquier contraseña. Propuso cambiarla a `db`. | Probé con una contraseña falsa: `127.0.0.1` la aceptó y `db` la rechazó. Después de cambiarlo, la rotación salió con `[OK]` y HTTP 200. | Sí. Cambié `-h 127.0.0.1` por `-h db` en la línea 81 de `scripts/_comun.sh`. |
+| 9 | 28/11/2026 | Claude | Semana 3 – Compuerta en rojo (endurecimiento y Trivy) | Pegué los logs del PR y el Dockerfile porque `END-02` y `trivy-dependencias` seguían en rojo. | Ayudó a leer el log, a restaurar `ENV GPG_KEY=""` (estaba pegado a otra línea) y a fijar el digest a mano porque `fijar-digest.sh` daba error. | Revisé con `sed` y `grep` el Dockerfile y vi `endurecimiento` en ✅. Los 5 HIGH de Trivy los resolvió el profe quitando `pip`. | Sí. Apliqué el sed del profe y su Dockerfile, conservando mis dos líneas. |
+| 10 | 03/12/2026 | Claude | Semana 4 – Contraseñas como archivos | Pegué el error `cannot create secret ... read-only service` al levantar CenfoPay. | Indicó que era el error que la guía anticipa y cómo bajar los archivos corregidos del profe. | Comprobé con `docker inspect` que solo salen rutas (`/run/secrets/...`) y con `ls` que llegan los dos archivos. | Sí. Bajé los tres archivos del profe y repetí el levantado. |
+| 11 | 03/12/2026 | Claude | Semana 4 – Informe final | Pegué mi borrador del informe para que lo revisara. | Señaló secciones vacías, números sin poner y enlaces pendientes. | Comparé con mi comparativo (14.042 a 238) y mis archivos de evidencia. | Sí. Completé lo que faltaba con mis datos. |
 
 ## Reflexión final (5-10 líneas)
 - ¿En qué te ayudó la IA y en qué se equivocó?
 - ¿Qué aprendiste a verificar que antes darías por bueno?
+
+- Con la IA pude revisar extensas líneas de código y de reportes, resumirlas y ordenarlas para quedarme con las más relevantes. Luego comparé el resultado con lo que yo había entendido, para comprobar que mi entendimiento se aproximara al de la IA.
+- Se equivocó en algunas cosas: dijo que restaurar una línea del Dockerfile bastaba y no era cierto, y me dio ejemplos de triage que no estaban en mis reportes. Lo detecté comparando con mi terminal y mis reportes.
+- Aprendí a no confiar en una respuesta sin comprobarla con un comando, una prueba o un reporte.
+Entender los errores de las herramientas, como la compuerta en rojo o la rotación que fallaba.
+Armar las tablas de triage con tus reportes.
+Explicar con palabras simples las correcciones del código.
